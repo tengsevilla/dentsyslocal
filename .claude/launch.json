@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "next-dentsyslocal",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "next-dentsyslocal"],
+      "port": 3000
+    },
+    {
+      "name": "api-dentsyslocal",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "api-dentsyslocal"],
+      "port": 3001
+    }
+  ]
+}

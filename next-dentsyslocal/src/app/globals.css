@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-brand-panel: var(--brand-panel);
+  --color-brand-panel-foreground: var(--brand-panel-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ---------------------------------------------------------------------------
+   Clinical teal/blue palette.
+
+   Every pair below is measured, not eyeballed — see scripts/check-contrast.mjs,
+   which parses these values and fails the build target if any pair drops under
+   its floor. Body text is held at 7:1 or better rather than the 4.5:1 AA floor,
+   because the staff using this include older users reading a tablet at arm's
+   length in a surgery.
+
+   The five chart colours are five different hues, not five lightness steps of
+   one hue, and no pair of them relies on a red/green distinction.
+--------------------------------------------------------------------------- */
+
+:root {
+  --background: oklch(0.994 0.003 220);
+  --foreground: oklch(0.205 0.021 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.205 0.021 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.205 0.021 250);
+
+  --primary: oklch(0.505 0.107 226);
+  --primary-foreground: oklch(0.995 0.005 220);
+
+  /* The sign-in identity panel. It cannot just use --primary: primary inverts
+     to a light teal in dark mode, and a full-height block of it would be a
+     glaring slab on a screen someone chose to make dark. */
+  --brand-panel: oklch(0.44 0.098 227);
+  --brand-panel-foreground: oklch(0.985 0.006 220);
+
+  --secondary: oklch(0.962 0.011 225);
+  --secondary-foreground: oklch(0.3 0.045 240);
+
+  --muted: oklch(0.966 0.008 225);
+  --muted-foreground: oklch(0.455 0.028 245);
+
+  --accent: oklch(0.945 0.026 220);
+  --accent-foreground: oklch(0.32 0.055 235);
+
+  --destructive: oklch(0.505 0.19 27);
+
+  --border: oklch(0.905 0.012 230);
+  --input: oklch(0.875 0.016 230);
+  --ring: oklch(0.585 0.1 226);
+
+  /* Amber and teal-green are pulled darker than they look like they need to
+     be: at their natural lightness they fall under 3:1 against a white card. */
+  --chart-1: oklch(0.55 0.12 225);
+  --chart-2: oklch(0.645 0.145 65);
+  --chart-3: oklch(0.55 0.16 300);
+  --chart-4: oklch(0.615 0.115 175);
+  --chart-5: oklch(0.6 0.17 10);
+
+  --radius: 0.625rem;
+
+  --sidebar: oklch(0.978 0.008 228);
+  --sidebar-foreground: oklch(0.245 0.024 248);
+  --sidebar-primary: oklch(0.505 0.107 226);
+  --sidebar-primary-foreground: oklch(0.995 0.005 220);
+  --sidebar-accent: oklch(0.935 0.022 224);
+  --sidebar-accent-foreground: oklch(0.3 0.05 238);
+  --sidebar-border: oklch(0.9 0.014 228);
+  --sidebar-ring: oklch(0.585 0.1 226);
+}
+
+.dark {
+  --background: oklch(0.181 0.016 250);
+  --foreground: oklch(0.965 0.006 225);
+  --card: oklch(0.226 0.019 250);
+  --card-foreground: oklch(0.965 0.006 225);
+  --popover: oklch(0.226 0.019 250);
+  --popover-foreground: oklch(0.965 0.006 225);
+
+  /* Light enough that dark text sits on it — the inverse of the light theme. */
+  --primary: oklch(0.72 0.115 220);
+  --primary-foreground: oklch(0.19 0.03 240);
+
+  /* Stays a deep teal in dark mode rather than following --primary. */
+  --brand-panel: oklch(0.278 0.052 232);
+  --brand-panel-foreground: oklch(0.965 0.006 225);
+
+  --secondary: oklch(0.285 0.024 250);
+  --secondary-foreground: oklch(0.955 0.008 225);
+
+  --muted: oklch(0.285 0.024 250);
+  --muted-foreground: oklch(0.755 0.024 235);
+
+  --accent: oklch(0.318 0.032 245);
+  --accent-foreground: oklch(0.97 0.008 225);
+
+  --destructive: oklch(0.7 0.17 22);
+
+  --border: oklch(1 0 0 / 13%);
+  --input: oklch(1 0 0 / 17%);
+  --ring: oklch(0.62 0.1 224);
+
+  --chart-1: oklch(0.7 0.13 225);
+  --chart-2: oklch(0.78 0.14 70);
+  --chart-3: oklch(0.68 0.16 300);
+  --chart-4: oklch(0.76 0.12 178);
+  --chart-5: oklch(0.7 0.16 12);
+
+  --sidebar: oklch(0.208 0.018 250);
+  --sidebar-foreground: oklch(0.955 0.007 225);
+  /* Was a stray blue left over from the shadcn default that matched neither
+     the light-mode value nor anything else in this theme. */
+  --sidebar-primary: oklch(0.72 0.115 220);
+  --sidebar-primary-foreground: oklch(0.19 0.03 240);
+  --sidebar-accent: oklch(0.3 0.03 246);
+  --sidebar-accent-foreground: oklch(0.965 0.008 225);
+  --sidebar-border: oklch(1 0 0 / 13%);
+  --sidebar-ring: oklch(0.62 0.1 224);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Type floor — deliberately unlayered.
+
+   shadcn's Input carries `text-base md:text-sm`, which drops every form control
+   to 14px on a desktop-width screen. Tailwind utilities outrank anything in
+   @layer base, so a base rule would lose; unlayered declarations outrank all
+   layered ones, which is the only way to hold the floor without editing
+   components/ui.
+
+   16px is also the point below which iOS zooms the page on focus, which is
+   disorienting in the middle of entering a patient's details.
+--------------------------------------------------------------------------- */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------------------
+   Print — used by the patient statement.
+
+   Everything that is screen furniture is removed so the sheet handed to a
+   patient carries the clinic header, the treatment lines and the totals, and
+   nothing else. Colours are forced to black on white: clinic printers are
+   usually monochrome and a muted grey prints as unreadable mush.
+--------------------------------------------------------------------------- */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Hide the entire app, then bring back only the statement. Doing it this way
+     round means the sidebar, header, tabs and every future bit of chrome are
+     suppressed automatically, instead of each one needing to be marked. */
+  body * {
+    visibility: hidden !important;
+  }
+
+  [data-print="area"],
+  [data-print="area"] * {
+    visibility: visible !important;
+  }
+
+  /* Controls that would leave a blank gap if they were merely invisible. */
+  [data-print="hide"],
+  [data-print="hide"] * {
+    display: none !important;
+  }
+
+  [data-print="area"] {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  [data-print="area"] * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  [data-print="area"] table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  [data-print="area"] th,
+  [data-print="area"] td {
+    border-bottom: 1px solid #999 !important;
+    padding: 6px 4px !important;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

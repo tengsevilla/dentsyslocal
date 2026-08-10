@@ -1,0 +1,58 @@
+# dentsyslocal.cnf — MySQL 8.4 LTS configuration, SOURCE OF TRUTH
+#
+# This file is authoritative. The live server reads C:\ProgramData\MySQL\MySQL Server 8.4\my.ini,
+# which is a COPY of this block. To change server config:
+#
+#   1. Edit this file.
+#   2. Paste the [mysqld] block into my.ini, replacing the previous one.
+#   3. Restart the MySQL84 service.
+#   4. Verify with the query in db/README.md.
+#
+# Never edit my.ini directly — drift is resolved by re-pasting from here, not the other way around.
+# Identical on the dev laptop and the clinic PC. The only intentional difference between the two
+# machines is the MySQL84 service start type (Manual on the laptop, Automatic on the clinic PC),
+# which is a service property, not a setting in this file.
+
+[mysqld]
+
+# --- Network -----------------------------------------------------------------
+# 3307 avoids colliding with any pre-existing 3306 install.
+# bind-address is 127.0.0.1 permanently: the database is never reachable from the
+# clinic wifi. Only the Express API on the same machine talks to it.
+port                    = 3307
+bind-address            = 127.0.0.1
+skip-name-resolve
+
+# --- Character set -----------------------------------------------------------
+# Full utf8mb4 everywhere. The legacy MariaDB database was latin1; nothing in the
+# new schema inherits that.
+character-set-server    = utf8mb4
+collation-server        = utf8mb4_0900_ai_ci
+
+# --- Storage engine ----------------------------------------------------------
+# InnoDB only. The legacy dump's MyISAM tables (patient, record, record_tooth_log)
+# are converted on migration — no MyISAM table is ever created in `dentsyslocal`.
+default-storage-engine  = InnoDB
+
+# --- Time zone ---------------------------------------------------------------
+# Numeric offset, not 'Asia/Manila'. A named zone requires the timezone tables to be
+# loaded into the `mysql` schema; the numeric offset works on a stock install.
+# The Philippines has no DST, so a fixed +08:00 is correct year-round.
+default-time-zone       = '+08:00'
+
+# --- SQL mode ----------------------------------------------------------------
+# Pinned explicitly rather than left to the server default, so an 8.4.x point release
+# cannot silently change validation behaviour underneath the app.
+# NO_ZERO_DATE / NO_ZERO_IN_DATE are why the legacy '0000-00-00' values must be
+# converted to NULL during migration — see db/README.md.
+sql-mode                = ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+
+# --- Limits ------------------------------------------------------------------
+# local_infile stays off; the migration loads SQL through the client, not LOAD DATA LOCAL.
+local_infile            = 0
+max_allowed_packet      = 64M
+
+# --- Memory ------------------------------------------------------------------
+# Tune per machine. 1G suits the clinic PC. On a laptop with other workloads running,
+# dropping to the 128M default is fine — this dataset is small (~15k patients).
+innodb_buffer_pool_size = 1G
