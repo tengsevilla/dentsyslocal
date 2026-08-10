@@ -12,7 +12,11 @@ db/legacy/*.zip
 # PC by ops/setup-clinic-pc.ps1 and must never be shared between machines.
 .env
 .env.*
-!.env.example
+# .env.example is excluded too, deliberately. ops/setup-clinic-pc.ps1 generates
+# .env from scratch on the clinic PC, so a committed template earns nothing —
+# and an "example" file that quietly picked up a real value is a classic way to
+# publish a secret. The variables are documented in ops/README.md instead.
+.env.example
 
 # --- Dependencies and build output ------------------------------------------
 node_modules/
