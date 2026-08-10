@@ -1,0 +1,39 @@
+# --- Patient data. Never in version control. -------------------------------
+# db/legacy/*.sql is the clinic's real export: 14,497 patients with names,
+# birthdates, phone numbers, addresses and treatment history. It reaches the
+# clinic PC on a USB drive, never through this repo. Pushed history cannot be
+# un-published — deleting the file later does not remove it from the object
+# graph, from forks, or from anything that already scraped it.
+db/legacy/*.sql
+db/legacy/*.zip
+
+# --- Secrets ----------------------------------------------------------------
+# JWT signing keys and DB credentials. These are generated fresh on the clinic
+# PC by ops/setup-clinic-pc.ps1 and must never be shared between machines.
+.env
+.env.*
+!.env.example
+
+# --- Dependencies and build output ------------------------------------------
+node_modules/
+.next/
+dist/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Test and tooling artefacts ---------------------------------------------
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+screenshots/
+coverage/
+
+# --- Local noise ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vercel
